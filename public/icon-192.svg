@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <rect width="192" height="192" fill="#FFFFFF"/>
+  <rect x="24" y="24" width="144" height="144" rx="24" fill="#F5F5F5" stroke="#E5E5E5" stroke-width="2"/>
+  <text x="96" y="110" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="72" font-weight="300" text-anchor="middle" fill="#333333">¥</text>
+  <line x1="48" y1="140" x2="144" y2="140" stroke="#333333" stroke-width="3" stroke-linecap="round"/>
+</svg>

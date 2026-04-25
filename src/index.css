@@ -1,0 +1,1153 @@
+/* iOS风格 + 极致黑白灰极简变量定义 */
+:root {
+  --bg-color: #FFFFFF;
+  --bg-secondary: #F5F5F5;
+  --text-primary: #000000;
+  --text-secondary: #3C3C43;
+  --text-tertiary: #8E8E93;
+  --border-color: #C6C6C8;
+  --border-light: #E5E5E5;
+  --income-color: #000000;
+  --expense-color: #000000;
+  --radius: 10px;
+  --radius-sm: 8px;
+  --font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', sans-serif;
+  --safe-area-top: env(safe-area-inset-top);
+  --safe-area-bottom: env(safe-area-inset-bottom);
+}
+
+/* 基础重置 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* iOS App容器 */
+.app {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: calc(50px + var(--safe-area-bottom));
+}
+
+/* iOS Header */
+.app-header {
+  background: var(--bg-color);
+  padding: calc(12px + var(--safe-area-top)) 20px 12px;
+  border-bottom: 0.5px solid var(--border-light);
+}
+
+.header-content h1 {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.3px;
+}
+
+/* iOS Navigation */
+.app-nav {
+  display: flex;
+  background: var(--bg-color);
+  padding: 0 20px;
+  padding-bottom: calc(4px + var(--safe-area-bottom));
+  border-bottom: 0.5px solid var(--border-light);
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 0;
+  padding-top: calc(8px + var(--safe-area-top));
+  text-decoration: none;
+  color: var(--text-tertiary);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: -0.2px;
+  transition: color 0.2s;
+}
+
+.nav-item.active {
+  color: var(--text-primary);
+}
+
+.nav-text {
+  margin-top: 2px;
+}
+
+/* 主内容区域 */
+.app-main {
+  flex: 1;
+  padding: 16px 16px;
+  max-width: 100%;
+}
+
+/* iOS极简卡片 */
+.card {
+  background: var(--bg-color);
+  padding: 16px;
+  margin-bottom: 12px;
+  border-radius: var(--radius);
+}
+
+.card-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 0.5px solid var(--border-light);
+}
+
+/* 淡入动画 */
+.fade-in {
+  animation: fadeIn 0.25s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============ 首页样式 ============ */
+.home-page {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* 总资产区域 */
+.total-section {
+  text-align: center;
+  padding: 20px 0;
+}
+
+.total-label {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.total-value {
+  font-size: 36px;
+  font-weight: 300;
+  letter-spacing: -1.5px;
+  color: var(--text-primary);
+}
+
+.total-value.negative {
+  color: var(--text-primary);
+}
+
+/* 收支汇总 */
+.monthly-summary {
+  display: flex;
+  border-top: 0.5px solid var(--border-light);
+  padding-top: 16px;
+}
+
+.summary-item {
+  flex: 1;
+  text-align: center;
+}
+
+.summary-item:not(:last-child) {
+  border-right: 0.5px solid var(--border-light);
+}
+
+.summary-label {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.summary-value {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.5px;
+}
+
+.summary-item.income .summary-value,
+.summary-item.expense .summary-value,
+.summary-item .summary-value {
+  color: var(--text-primary);
+}
+
+/* 预算设置 */
+.budget-setting {
+  padding: 0;
+}
+
+.budget-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.budget-label {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.budget-edit-btn {
+  background: none;
+  border: none;
+  padding: 8px 16px;
+  font-size: 14px;
+  color: var(--text-tertiary);
+  cursor: pointer;
+}
+
+.budget-input-group {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.budget-input {
+  width: 100px;
+  padding: 8px 12px;
+  border: 0.5px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  background: var(--bg-color);
+}
+
+.budget-save-btn,
+.budget-cancel-btn {
+  background: none;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 8px 12px;
+}
+
+.budget-save-btn {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.budget-cancel-btn {
+  color: var(--text-tertiary);
+}
+
+.budget-progress {
+  margin-top: 10px;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text-tertiary);
+  margin-bottom: 6px;
+}
+
+.progress-bar {
+  height: 4px;
+  background: var(--bg-secondary);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--text-tertiary);
+  border-radius: 2px;
+  transition: width 0.3s;
+}
+
+.progress-percent {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  text-align: right;
+  margin-top: 4px;
+}
+
+/* ============ 交易列表样式 ============ */
+.transaction-list {
+  list-style: none;
+}
+
+.transaction-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 0.5px solid var(--border-light);
+}
+
+.transaction-item:last-child {
+  border-bottom: none;
+}
+
+.transaction-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.category-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  background: var(--bg-secondary);
+}
+
+.transaction-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.transaction-category {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.transaction-date {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  margin-top: 2px;
+}
+
+.transaction-desc {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  margin-top: 2px;
+}
+
+.transaction-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.transaction-amount {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.3px;
+}
+
+.transaction-amount.income::before {
+  content: '+';
+}
+
+.transaction-amount.expense::before {
+  content: '-';
+}
+
+.transaction-actions {
+  display: flex;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.btn-edit,
+.btn-delete {
+  background: none;
+  border: none;
+  font-size: 13px;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+}
+
+.btn-edit:active,
+.btn-delete:active {
+  background: var(--bg-secondary);
+}
+
+/* 编辑表单 */
+.edit-form {
+  width: 100%;
+}
+
+.form-row {
+  margin-bottom: 12px;
+}
+
+.form-row label {
+  display: block;
+  font-size: 12px;
+  color: var(--text-tertiary);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.form-row input,
+.form-row select {
+  width: 100%;
+  padding: 12px;
+  border: 0.5px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  background: var(--bg-color);
+  -webkit-appearance: none;
+}
+
+.form-row input:focus,
+.form-row select:focus {
+  outline: none;
+  border-color: var(--text-tertiary);
+}
+
+.edit-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.btn-save,
+.btn-cancel {
+  flex: 1;
+  padding: 12px;
+  border: 0.5px solid var(--border-color);
+  background: var(--bg-color);
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+}
+
+.btn-save {
+  background: var(--text-primary);
+  color: var(--bg-color);
+  border-color: var(--text-primary);
+}
+
+/* 空状态 */
+.empty-state {
+  text-align: center;
+  padding: 48px 20px;
+}
+
+.empty-icon {
+  font-size: 40px;
+  margin-bottom: 12px;
+}
+
+.empty-state p {
+  font-size: 15px;
+  color: var(--text-tertiary);
+  margin-bottom: 16px;
+}
+
+.empty-action {
+  display: inline-block;
+  font-size: 15px;
+  color: var(--text-primary);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.view-more {
+  display: block;
+  text-align: center;
+  padding: 14px 0;
+  font-size: 14px;
+  color: var(--text-tertiary);
+  text-decoration: none;
+  border-top: 0.5px solid var(--border-light);
+  margin-top: 8px;
+}
+
+/* ============ 新增账单页样式 ============ */
+.add-page {
+  animation: fadeIn 0.25s ease;
+}
+
+.form-card {
+  padding: 0;
+}
+
+.form-section {
+  margin-bottom: 24px;
+}
+
+.section-label {
+  display: block;
+  font-size: 12px;
+  color: var(--text-tertiary);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+/* iOS类型切换 */
+.type-switch {
+  display: flex;
+  gap: 0;
+  border: 0.5px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--bg-secondary);
+}
+
+.type-btn {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  background: none;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.type-btn.active {
+  background: var(--text-primary);
+  color: var(--bg-color);
+}
+
+/* iOS金额输入 */
+.amount-input-wrapper {
+  display: flex;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 0.5px solid var(--border-color);
+}
+
+.currency-symbol {
+  font-size: 28px;
+  font-weight: 300;
+  margin-right: 8px;
+  color: var(--text-tertiary);
+}
+
+.amount-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: 28px;
+  font-weight: 300;
+  letter-spacing: -1px;
+  outline: none;
+  color: var(--text-primary);
+}
+
+/* iOS分类选择 */
+.category-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.category-btn {
+  padding: 10px 16px;
+  border: 0.5px solid var(--border-color);
+  background: none;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.category-btn.active {
+  background: var(--text-primary);
+  color: var(--bg-color);
+  border-color: var(--text-primary);
+}
+
+/* iOS日期和备注输入 */
+.date-input,
+.desc-input {
+  width: 100%;
+  padding: 12px 0;
+  border: none;
+  border-bottom: 0.5px solid var(--border-color);
+  font-size: 15px;
+  background: transparent;
+  -webkit-appearance: none;
+}
+
+.date-input:focus,
+.desc-input:focus {
+  outline: none;
+  border-bottom-color: var(--text-primary);
+}
+
+/* iOS提交按钮 */
+.submit-btn {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--bg-color);
+  background: var(--text-primary);
+  cursor: pointer;
+  margin-top: 24px;
+  transition: opacity 0.2s;
+}
+
+.submit-btn:active {
+  opacity: 0.7;
+}
+
+/* ============ 列表页样式 ============ */
+.list-page {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* iOS搜索筛选 */
+.search-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.search-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.search-input-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 10px 12px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-sm);
+}
+
+.search-icon {
+  font-size: 14px;
+  margin-right: 8px;
+  color: var(--text-tertiary);
+}
+
+.search-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: 15px;
+  outline: none;
+}
+
+.clear-btn {
+  background: none;
+  border: none;
+  font-size: 14px;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  padding: 8px;
+}
+
+.filter-row {
+  display: flex;
+  gap: 12px;
+}
+
+.filter-item {
+  flex: 1;
+}
+
+.filter-item label {
+  display: block;
+  font-size: 11px;
+  color: var(--text-tertiary);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.filter-item select,
+.filter-item input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 0.5px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  background: var(--bg-color);
+  -webkit-appearance: none;
+}
+
+.filter-item select:focus,
+.filter-item input:focus {
+  outline: none;
+  border-color: var(--text-tertiary);
+}
+
+/* 汇总卡片 */
+.summary-card {
+  padding: 14px 0;
+}
+
+.filter-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.summary-count {
+  font-size: 13px;
+  color: var(--text-tertiary);
+}
+
+.summary-amounts {
+  display: flex;
+  gap: 16px;
+  font-size: 13px;
+}
+
+/* ============ 统计页样式 ============ */
+.stats-page {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* iOS选择器 */
+.year-selector {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.year-selector label {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.year-selector select {
+  padding: 8px 12px;
+  border: 0.5px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  background: var(--bg-color);
+  -webkit-appearance: none;
+}
+
+/* iOS视图切换 */
+.view-toggle {
+  display: flex;
+  gap: 0;
+  border: 0.5px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  margin-bottom: 12px;
+  background: var(--bg-secondary);
+}
+
+.toggle-btn {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  background: none;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.toggle-btn.active {
+  background: var(--text-primary);
+  color: var(--bg-color);
+}
+
+/* iOS月份选择器 */
+.month-selector {
+  padding: 4px 0;
+}
+
+.selector-row {
+  display: flex;
+  gap: 12px;
+}
+
+.selector-item {
+  flex: 1;
+}
+
+.selector-item label {
+  display: block;
+  font-size: 11px;
+  color: var(--text-tertiary);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.selector-item select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 0.5px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  background: var(--bg-color);
+  -webkit-appearance: none;
+}
+
+.selector-item select:focus {
+  outline: none;
+  border-color: var(--text-tertiary);
+}
+
+/* 年度总览 */
+.year-overview {
+  display: flex;
+  flex-direction: column;
+}
+
+.overview-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 0.5px solid var(--border-light);
+}
+
+.overview-item:last-child {
+  border-bottom: none;
+}
+
+.overview-label {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.overview-value {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* 图表容器 */
+.chart-wrapper {
+  padding: 12px 0;
+}
+
+.chart-wrapper.empty {
+  text-align: center;
+  padding: 32px;
+}
+
+.chart-empty {
+  color: var(--text-tertiary);
+  font-size: 13px;
+}
+
+.chart-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+/* 图例 */
+.pie-legend {
+  margin-top: 12px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 0.5px solid var(--border-light);
+}
+
+.legend-item:last-child {
+  border-bottom: none;
+}
+
+.legend-color {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  margin-right: 10px;
+  background: var(--text-tertiary);
+}
+
+.legend-label {
+  flex: 1;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.legend-value {
+  font-size: 13px;
+  color: var(--text-primary);
+  margin-right: 8px;
+}
+
+.legend-percent {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  width: 36px;
+  text-align: right;
+}
+
+/* 同比环比 */
+.comparison-wrapper {
+  padding: 0;
+}
+
+.comparison-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.comparison-grid {
+  display: flex;
+  gap: 0;
+  margin-bottom: 12px;
+}
+
+.comparison-item {
+  flex: 1;
+  text-align: center;
+  padding: 12px 8px;
+  border-right: 0.5px solid var(--border-light);
+}
+
+.comparison-item:last-child {
+  border-right: none;
+}
+
+.comparison-label {
+  font-size: 10px;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  margin-bottom: 4px;
+}
+
+.comparison-value {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.comparison-value.positive::before {
+  content: '+';
+}
+
+.comparison-value.negative::before {
+  content: '-';
+}
+
+.comparison-detail {
+  border-top: 0.5px solid var(--border-light);
+  padding-top: 10px;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+}
+
+.detail-label {
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+.detail-value {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* ============ iOS响应式适配 ============ */
+@media (max-width: 375px) {
+  .app-main {
+    padding: 12px;
+  }
+  
+  .total-value {
+    font-size: 32px;
+  }
+  
+  .category-grid {
+    gap: 6px;
+  }
+  
+  .category-btn {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+  
+  .transaction-item {
+    padding: 12px 0;
+  }
+  
+  .comparison-grid {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .comparison-item {
+    border-right: none;
+    border-bottom: 0.5px solid var(--border-light);
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+  }
+}
+
+@media (min-width: 768px) {
+  .app-main {
+    padding: 20px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  
+  .home-page {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  
+  .home-page .card:first-child {
+    grid-column: span 2;
+  }
+  
+  .home-page .recent-card {
+    grid-column: span 2;
+  }
+  
+  .stats-page {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  
+  .stats-page .card:first-child {
+    grid-column: span 2;
+  }
+}
+
+/* iOS安全区额外padding */
+@supports (padding-top: env(safe-area-inset-top)) {
+  .app-header {
+    padding-top: calc(12px + env(safe-area-inset-top));
+  }
+  
+  .app-nav {
+    padding-bottom: calc(4px + env(safe-area-inset-bottom));
+  }
+}
+
+/* Recharts iOS风格覆盖 */
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: var(--border-light);
+}
+
+.recharts-text {
+  fill: var(--text-tertiary);
+  font-size: 10px;
+}
+
+.recharts-tooltip-wrapper {
+  outline: none;
+}
+
+.recharts-default-tooltip {
+  background: var(--bg-color) !important;
+  border: 0.5px solid var(--border-color) !important;
+  border-radius: var(--radius-sm) !important;
+  padding: 10px 14px !important;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.1) !important;
+}
+
+.recharts-legend-wrapper {
+  padding-top: 10px !important;
+}
+
+.recharts-legend-item-text {
+  color: var(--text-secondary) !important;
+  font-size: 11px !important;
+}
+
+/* iOS输入框聚焦样式 */
+input:focus, select:focus, textarea:focus {
+  outline: none;
+}
+
+/* iOS原生滚动 */
+::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+/* 禁用文本选择（除输入框外） */
+.no-select {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* 触控反馈 */
+@media (hover: none) {
+  .btn-edit:active,
+  .btn-delete:active,
+  .budget-edit-btn:active,
+  .category-btn:active,
+  .nav-item:active {
+    opacity: 0.5;
+  }
+}
